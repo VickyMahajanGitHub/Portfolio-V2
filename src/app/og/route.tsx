@@ -63,7 +63,7 @@ export function GET() {
             border: "3px solid rgba(255,255,255,0.15)",
           }}
         >
-          GK
+          VM
         </div>
 
         {/* Name */}
@@ -76,7 +76,7 @@ export function GET() {
             marginBottom: 16,
           }}
         >
-          Guddu Kumar
+          Vicky Mahajan
         </div>
 
         {/* Role */}
@@ -93,7 +93,7 @@ export function GET() {
 
         {/* Tags */}
         <div style={{ display: "flex", gap: 12 }}>
-          {["React", "Next.js", "Node.js", "MongoDB"].map((tag) => (
+          {["React", "Node.js", "Python", "MongoDB"].map((tag) => (
             <div
               key={tag}
               style={{
@@ -121,7 +121,7 @@ export function GET() {
             fontWeight: 600,
           }}
         >
-          guddu-kumar.vercel.app
+          vicky-mahajan.vercel.app
         </div>
       </div>
     ),

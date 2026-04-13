@@ -1,7 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { projects } from "@/data";
 import SectionWrapper from "@/components/SectionWrapper";
 
@@ -110,7 +109,6 @@ function ProjectCard({ project, i, large = false }: { project: typeof projects[0
 
 export default function Projects() {
   const { ref, inView } = useScrollReveal();
-  const isMobile = useMediaQuery("(max-width: 768px)");
 
   return (
     <SectionWrapper id="projects" title="Projects" subtitle="Work">
@@ -119,26 +117,9 @@ export default function Projects() {
         initial="hidden"
         animate={inView ? "visible" : "hidden"}
         variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
+        className="projects-grid"
       >
-        {isMobile ? (
-          /* Mobile — single column */
-          <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-            {projects.map((p, i) => <ProjectCard key={p.title} project={p} i={i} large />)}
-          </div>
-        ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
-            {/* Row 1 */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
-              <ProjectCard project={projects[0]} i={0} large />
-              <ProjectCard project={projects[1]} i={1} large />
-            </div>
-            {/* Row 2 */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
-              <ProjectCard project={projects[2]} i={2} />
-              <ProjectCard project={projects[3]} i={3} />
-            </div>
-          </div>
-        )}
+        {projects.map((p, i) => <ProjectCard key={p.title} project={p} i={i} large />)}
       </motion.div>
     </SectionWrapper>
   );

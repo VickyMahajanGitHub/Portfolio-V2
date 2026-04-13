@@ -50,11 +50,11 @@ export default function Navbar() {
     >
       <nav className="nav-inner">
         {/* Logo */}
-        <button onClick={() => scrollTo("#home")} className="nav-logo">
+        <button onClick={() => scrollTo("#home")} className="nav-logo" suppressHydrationWarning>
           <div style={{ width: 32, height: 32, borderRadius: 9, background: "linear-gradient(135deg, #6366f1, #8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 16px rgba(99,102,241,0.4)", flexShrink: 0 }}>
-            <span style={{ color: "#fff", fontWeight: 800, fontSize: 12 }}>GK</span>
+            <span style={{ color: "#fff", fontWeight: 800, fontSize: 12 }}>VM</span>
           </div>
-          <span style={{ color: "#e2e8f0", fontWeight: 700, fontSize: 15, letterSpacing: "-0.01em" }}>Guddu Kumar</span>
+          <span style={{ color: "#e2e8f0", fontWeight: 700, fontSize: 15, letterSpacing: "-0.01em" }}>Vicky Mahajan</span>
         </button>
 
         {/* Desktop nav links */}
@@ -66,6 +66,7 @@ export default function Navbar() {
               <li key={link.label}>
                 <button
                   onClick={() => scrollTo(link.href)}
+                  suppressHydrationWarning
                   style={{
                     padding: "8px 14px", borderRadius: 10,
                     background: isActive ? "rgba(99,102,241,0.12)" : "transparent",
@@ -82,7 +83,7 @@ export default function Navbar() {
         </ul>
 
         {/* Desktop Resume CTA */}
-        <a href="/assets/GudduKumarResume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume-btn">
+        <a href="https://drive.google.com/file/d/1FlzeEbH-oSjELaHweLgYjBLOgrwJkCZd/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="nav-resume-btn">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" />
           </svg>
@@ -90,7 +91,7 @@ export default function Navbar() {
         </a>
 
         {/* Hamburger */}
-        <button onClick={() => setOpen(!open)} className="nav-hamburger" aria-label="Menu">
+        <button onClick={() => setOpen(!open)} className="nav-hamburger" aria-label="Menu" suppressHydrationWarning>
           <span style={{ display: "block", width: 18, height: 1.5, background: open ? "transparent" : "#94a3b8", borderRadius: 2, transition: "all 0.3s", transform: open ? "rotate(45deg) translate(4px, 4px)" : "none" }} />
           <span style={{ display: "block", width: 18, height: 1.5, background: "#94a3b8", borderRadius: 2, transition: "all 0.3s", transform: open ? "rotate(-45deg)" : "none", marginTop: open ? -7 : 0 }} />
         </button>
@@ -111,6 +112,7 @@ export default function Navbar() {
                 <li key={link.label}>
                   <button
                     onClick={() => scrollTo(link.href)}
+                    suppressHydrationWarning
                     style={{
                       width: "100%", textAlign: "left", padding: "13px 16px", borderRadius: 10,
                       background: active === link.href.replace("#", "") ? "rgba(99,102,241,0.1)" : "none",
@@ -123,7 +125,7 @@ export default function Navbar() {
                 </li>
               ))}
               <li style={{ marginTop: 8 }}>
-                <a href="/assets/GudduKumarResume.pdf" target="_blank" rel="noopener noreferrer"
+                <a href="https://drive.google.com/file/d/1FlzeEbH-oSjELaHweLgYjBLOgrwJkCZd/view?usp=sharing" target="_blank" rel="noopener noreferrer"
                   style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "13px", borderRadius: 10, background: "linear-gradient(135deg, #6366f1, #8b5cf6)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

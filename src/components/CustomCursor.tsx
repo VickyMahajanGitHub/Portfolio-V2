@@ -110,7 +110,7 @@ export default function CustomCursor() {
             top: clicking ? -10 : hovering ? -26 : -18,
             left: clicking ? -10 : hovering ? -26 : -18,
             borderColor: hovering ? "rgba(192,132,252,0.8)" : "rgba(129,140,248,0.45)",
-            backgroundColor: hovering ? "rgba(192,132,252,0.06)" : "transparent",
+            backgroundColor: hovering ? "rgba(192,132,252,0.06)" : "rgba(0,0,0,0)",
           }}
           transition={{ type: "spring", stiffness: 300, damping: 25 }}
           style={{

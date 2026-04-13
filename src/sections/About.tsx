@@ -1,23 +1,21 @@
 "use client";
 import { motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { scrollToSection } from "@/components/SmoothScroll";
 import { availability } from "@/data";
 import GitHubStats from "@/components/GitHubStats";
 
 const facts = [
-  { icon: "🎓", label: "Education", value: "B.Tech CSE, ABES" },
+  { icon: "🎓", label: "Education", value: "BCA, JIMS Greater Noida" },
   { icon: "📍", label: "Location", value: "Ghaziabad, India" },
-  { icon: "💼", label: "Experience", value: "2+ Yrs, 4 Companies" },
-  { icon: "🚀", label: "Currently", value: "Dev @ SEG" },
-  { icon: "📧", label: "Email", value: "gk13212@gmail.com" },
+  { icon: "💼", label: "Experience", value: "2+ Yrs, Self-Taught" },
+  { icon: "🚀", label: "Currently", value: "Open to Opportunities" },
+  { icon: "📧", label: "Email", value: "vickyworks50@gmail.com" },
   { icon: "🎯", label: "Open To", value: "Full-time / Freelance" },
 ];
 
 export default function About() {
   const { ref, inView } = useScrollReveal();
-  const isMobile = useMediaQuery("(max-width: 768px)");
 
   return (
     <section id="about" className="section-pad" style={{ position: "relative", zIndex: 1 }}>
@@ -31,15 +29,7 @@ export default function About() {
         </div>
 
         {/* Grid */}
-        <div
-          ref={ref}
-          style={{
-            display: "grid",
-            gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-            gap: isMobile ? 32 : 56,
-            alignItems: "start",
-          }}
-        >
+        <div ref={ref} className="about-grid">
           {/* LEFT */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -55,10 +45,10 @@ export default function About() {
             </h2>
 
             <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.8, marginBottom: 12 }}>
-              Full Stack Developer from Ghaziabad, India with a B.Tech in Computer Science. I turn complex problems into clean, scalable solutions.
+              Full Stack Developer from Ghaziabad, India with a BCA in Computer Applications. I turn complex problems into clean, scalable solutions.
             </p>
             <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.8, marginBottom: 24 }}>
-              Worked across <span style={{ color: "#e2e8f0", fontWeight: 600 }}>4 companies</span> — from educational platforms at SEG to backend APIs at Inlign Tech.
+              Self-taught developer with <span style={{ color: "#e2e8f0", fontWeight: 600 }}>3 live MERN apps</span> and <span style={{ color: "#e2e8f0", fontWeight: 600 }}>4+ Python projects</span> — from automation to ML fraud detection.
             </p>
 
             <div style={{ marginBottom: 24 }}>
@@ -76,7 +66,7 @@ export default function About() {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
               </motion.a>
               <motion.a
-                href="/assets/GudduKumarResume.pdf"
+                href="https://drive.google.com/file/d/1FlzeEbH-oSjELaHweLgYjBLOgrwJkCZd/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}
@@ -132,7 +122,7 @@ export default function About() {
             <div style={{ padding: "16px", borderRadius: 14, border: "1px solid rgba(99,102,241,0.15)", background: "rgba(99,102,241,0.04)" }}>
               <div style={{ color: "#475569", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 12 }}>Core Stack</div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {["React", "Next.js", "Node.js", "TypeScript", "MongoDB", "Tailwind"].map(t => (
+                {["React", "Next.js", "Node.js", "Python", "MongoDB", "Tailwind"].map(t => (
                   <span key={t} style={{ fontSize: 11, fontWeight: 600, padding: "4px 10px", borderRadius: 6, background: "rgba(99,102,241,0.12)", border: "1px solid rgba(99,102,241,0.2)", color: "#a5b4fc" }}>{t}</span>
                 ))}
               </div>

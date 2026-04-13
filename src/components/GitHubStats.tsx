@@ -28,13 +28,14 @@ export default function GitHubStats({ username }: { username: string }) {
   const [weeks, setWeeks] = useState<ContribDay[][]>([]);
   const [totalContribs, setTotalContribs] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [statsLoading, setStatsLoading] = useState(true);
 
   useEffect(() => {
     // Fetch user stats
     fetch(`https://api.github.com/users/${username}`)
       .then((r) => r.json())
-      .then((d) => setData(d))
-      .catch(() => {});
+      .then((d) => { setData(d); setStatsLoading(false); })
+      .catch(() => setStatsLoading(false));
 
     // Build a synthetic contribution grid from events (last 52 weeks)
     // GitHub doesn't expose contribution graph via REST API publicly,
@@ -134,7 +135,7 @@ export default function GitHubStats({ username }: { username: string }) {
         {stats.map((s) => (
           <div key={s.label} style={{ textAlign: "center", padding: "10px 8px", borderRadius: 10, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
             <div style={{ fontSize: 16, marginBottom: 4 }}>{s.icon}</div>
-            <div style={{ color: "#e2e8f0", fontSize: 15, fontWeight: 800, lineHeight: 1 }}>{loading ? "—" : s.value}</div>
+            <div style={{ color: "#e2e8f0", fontSize: 15, fontWeight: 800, lineHeight: 1 }}>{statsLoading ? "—" : s.value}</div>
             <div style={{ color: "#475569", fontSize: 10, fontWeight: 600, marginTop: 3, textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</div>
           </div>
         ))}

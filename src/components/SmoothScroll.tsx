@@ -20,6 +20,12 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     // Disable Lenis on mobile — native scroll is better for touch
     if (window.matchMedia("(max-width: 768px)").matches) return;
 
+    // Destroy any stale instance (e.g. HMR double-mount)
+    if (lenisInstance) {
+      lenisInstance.destroy();
+      lenisInstance = null;
+    }
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { testimonials as process } from "@/data";
+import { testimonials as workProcess } from "@/data";
 import SectionWrapper from "@/components/SectionWrapper";
 
 export default function Testimonials() {
@@ -16,7 +16,7 @@ export default function Testimonials() {
         variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(260px, 100%), 1fr))", gap: 20 }}
       >
-        {process.map((item, i) => (
+        {workProcess.map((item, i) => (
           <motion.div
             key={item.step}
             variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}
@@ -42,7 +42,7 @@ export default function Testimonials() {
             </div>
 
             {/* Connector line — not on last */}
-            {i < process.length - 1 && (
+            {i < workProcess.length - 1 && (
               <div style={{ position: "absolute", top: "50%", right: -10, width: 20, height: 1, background: `linear-gradient(90deg, ${item.color}40, transparent)`, display: "none" }} />
             )}
 
